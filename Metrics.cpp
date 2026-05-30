@@ -19,4 +19,3 @@ int Metrics::get(const std::string& name)
 {
     return (*counters)[name];
 }
-```

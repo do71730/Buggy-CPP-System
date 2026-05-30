@@ -13,6 +13,7 @@ Job::Job(const std::string& name)
 
 Job::~Job()
 {
+    delete [] internalBuffer; //delete internal buffer initalized by job
 }
 
 void Job::execute()

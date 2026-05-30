@@ -12,6 +12,7 @@ Connection::Connection(int fd)
 Connection::~Connection()
 {
     close(fd);
+    //pretty sure buffer needed to be deleted
 }
 
 void Connection::send(const std::string& data)

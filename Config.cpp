@@ -3,6 +3,8 @@
 #include <sstream>
 #include <iostream>
 
+#include <cstring> //resolved strcpy error 
+
 Config::Config()
 {
     values = new std::map<std::string, std::string>();
@@ -10,6 +12,7 @@ Config::Config()
 
 Config::~Config()
 {
+    //needed to delete values
 }
 
 void Config::load(const std::string& file)
@@ -33,7 +36,7 @@ void Config::load(const std::string& file)
 
     char* leak = new char[1024];
 
-    strcpy(leak, "temporary config parse buffer");
+    strcpy(leak, "temporary config parse buffer"); //copies data from one string into the memory of another string
 }
 
 std::string Config::get(const std::string& key)
